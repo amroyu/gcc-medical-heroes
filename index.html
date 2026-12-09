@@ -70,23 +70,36 @@ h1,h2,h3,.disp{font-family:var(--disp);font-weight:400;letter-spacing:.04em;marg
 #cover .vt.r{right:max(10px,calc(50vw - 88.89vh + 14px));transform:translate(50%,-50%) rotate(90deg)}
 #cover .cta{position:absolute;right:max(16px,calc(50vw - 88.89vh + 16px));bottom:clamp(14px,3vh,34px);z-index:4;display:flex;flex-direction:column;align-items:center;gap:6px}
 #cover .cta .btn{flex-direction:column;gap:0;padding:12px 30px 10px;border-radius:22px;border-width:5px;background:linear-gradient(180deg,#FFE27A,var(--gold) 55%,var(--gold2));box-shadow:0 8px 0 var(--navy),0 0 0 4px var(--cream),0 18px 40px rgba(0,0,0,.4);animation:pulse 2.4s ease-in-out infinite}
-#cover .cta .btn .s1{font-size:clamp(32px,5.2vw,58px);line-height:.95}
+#cover .cta .btn .s1{font-size:clamp(28px,min(5.2vw,9vh),58px);line-height:.95}
 #cover .cta .btn .s2{font-size:clamp(14px,1.7vw,21px);letter-spacing:.1em;display:flex;align-items:center;gap:8px}
 #cover .cta .btn .s2 i{width:26px;height:26px;border-radius:50%;background:var(--navy);display:inline-flex;align-items:center;justify-content:center}
 #cover .cta .btn .s2 svg{width:13px;height:13px;stroke:var(--gold);fill:none;stroke-width:3.6}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
 #cover .hint{color:rgba(255,247,227,.8);font-size:13px;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.6)}
 #cover .ptxt{display:none}
+#cover .hint .ht{display:none}
+@media (hover:none){#cover .hint .hk{display:none}#cover .hint .ht{display:inline}}
+.pcover{display:none}
 @media (max-aspect-ratio:1/1){
- #cover .poster{align-items:flex-start;padding-top:max(18px,env(safe-area-inset-top))}
- #cover .poster .tilt{width:100vw;height:56.25vw;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.55)}
- #cover .vt{display:none}
- #cover .bgblur{filter:blur(34px) saturate(.9) brightness(.42)}
- #cover .ptxt{display:block;position:absolute;left:0;right:0;top:calc(56.25vw + 42px);text-align:center;color:var(--cream);z-index:3;padding:0 22px}
- #cover .ptxt h1{font-size:clamp(46px,14vw,86px);line-height:.92;color:var(--gold);-webkit-text-stroke:3px var(--navy);paint-order:stroke fill;text-shadow:0 5px 0 var(--navy)}
- #cover .ptxt p{margin:10px 0 0;font-weight:800;letter-spacing:.12em;font-size:13px;text-transform:uppercase;opacity:.85}
- #cover .cta{right:0;left:0;bottom:max(26px,env(safe-area-inset-bottom))}
+ #cover .poster,#cover .bgblur,#cover .vt,#cover .ptxt{display:none}
+ .pcover{display:block;position:absolute;inset:0;z-index:1;overflow:hidden;background:#2a2f52}
+ /* soft blurred copy fills the sides on screens wider than a phone */
+ .pcover::before{content:"";position:absolute;inset:-8%;background:var(--bg) center/cover no-repeat;filter:blur(22px) brightness(.62) saturate(1.1)}
+ .pc-art{position:absolute;overflow:hidden;z-index:2}
+ .pc-art img{display:block;width:100%;height:100%;animation:pcFade .9s ease-out both}
+ /* Start button: compact pill, sized from the artwork width (--u = 1% of it) so it always fits the free sky */
+ #cover .cta{position:absolute;z-index:20;display:block;animation:pcPopIn .6s .45s cubic-bezier(.2,1.3,.4,1) both}
+ #cover .cta .btn{flex-direction:row;align-items:center;white-space:nowrap;gap:calc(var(--u,3.9px)*2.4);padding:calc(var(--u,3.9px)*1.2) calc(var(--u,3.9px)*4.6) calc(var(--u,3.9px)*1.1);border-radius:calc(var(--u,3.9px)*6);border-width:calc(var(--u,3.9px)*.9);
+  box-shadow:0 calc(var(--u,3.9px)*1.1) 0 var(--navy),0 0 0 calc(var(--u,3.9px)*.8) var(--cream),0 calc(var(--u,3.9px)*2.4) calc(var(--u,3.9px)*5) rgba(0,0,0,.4)}
+ #cover .cta .btn .s1{font-size:calc(var(--u,3.9px)*7.6);line-height:1}
+ #cover .cta .btn .s2{font-size:calc(var(--u,3.9px)*3.5);gap:calc(var(--u,3.9px)*1.6);line-height:1}
+ #cover .cta .btn .s2 i{width:calc(var(--u,3.9px)*6);height:calc(var(--u,3.9px)*6)}
+ #cover .cta .btn .s2 svg{width:calc(var(--u,3.9px)*3);height:calc(var(--u,3.9px)*3)}
+ #cover .cta .hint{display:none}
 }
+@keyframes pcFade{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:scale(1)}}
+@keyframes pcPopIn{from{opacity:0;margin-top:12px}to{opacity:1;margin-top:0}}
+@media (prefers-reduced-motion:reduce){.pc-art img,#cover .cta{animation:none!important}}
 
 /* ---------- hub ---------- */
 .hub-inner{--u:min(100vw,1280px);position:relative;width:min(100%,1280px);margin:0 auto;padding:16px 16px 28px;min-height:100%;display:flex;flex-direction:column}
@@ -289,11 +302,12 @@ h1,h2,h3,.disp{font-family:var(--disp);font-weight:400;letter-spacing:.04em;marg
   <section class="screen" id="cover" aria-label="Cover">
     <div class="bgblur"></div>
     <div class="poster"><div class="tilt"><img alt="Medical Heroes, Issue 2: We broke through!"></div></div>
+    <div class="pcover" id="pcover"><div class="pc-art"><img alt="Medical Heroes, Issue 2: We broke through!"></div></div>
     <div class="vt l">BIOGEN GCC MEDICAL</div><div class="vt r">ISSUE #2 · 2026</div>
     <div class="ptxt"><h1>MEDICAL HEROES</h1><p>Biogen GCC Medical · Issue #2 · 2026</p></div>
     <div class="cta">
       <a class="btn" href="#/hub"><span class="s1 disp">START</span><span class="s2 disp">THE JOURNEY <i><svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span></a>
-      <span class="hint">Swipe · tap · or use ← → keys</span>
+      <span class="hint"><span class="hk">Swipe · tap · or use ← → keys</span><span class="ht">Then swipe or tap the sides to turn</span></span>
     </div>
   </section>
 
@@ -423,10 +437,30 @@ function route(){
 addEventListener('hashchange',route);
 
 /* ---------- cover ---------- */
-function cover(){
-  show('cover');
+/* Landscape screens use the wide poster. Portrait phones use the supplied tall (1440x3200) cover, full screen,
+   with the Start button placed in the free sky between the logo and the skyline (positioned in artwork coordinates). */
+const PORTRAIT=matchMedia('(max-aspect-ratio:1/1)');
+const PC_W=1440,PC_H=3200,PC_CTA_Y=1585;
+function pcLayout(){
+  const box=$('#pcover'), cta=$('#cover .cta'); if(!PORTRAIT.matches){cta.removeAttribute('style');return}
+  const W=box.clientWidth,H=box.clientHeight; if(!W||!H) return;
+  const cover=W/H<=0.62;                                    // phones: fill the screen; wider screens: show whole art, blurred sides
+  const s=cover?Math.max(W/PC_W,H/PC_H):Math.min(W/PC_W,H/PC_H);
+  const aw=PC_W*s, ah=PC_H*s, x=(W-aw)/2, y=cover?(H-ah)*.88:(H-ah)/2;   // when cropping, trim empty sky first, keep the heroes and the burst
+  $('#pcover .pc-art').style.cssText=`width:${aw}px;height:${ah}px;left:${x}px;top:${y}px`;
+  cta.style.cssText=`--u:${aw/100}px;left:50%;top:${y+PC_CTA_Y*s}px;right:auto;bottom:auto;transform:translate(-50%,-50%)`;
+}
+if(window.ResizeObserver) new ResizeObserver(pcLayout).observe($('#pcover')); addEventListener('resize',pcLayout);
+function coverInit(){
+  if(PORTRAIT.matches){
+    const im=$('#pcover img'); if(!im.dataset.ok){im.src=A('cover_m.webp');im.dataset.ok=1;$('#pcover').style.setProperty('--bg',`url(${A('cover_m.webp')})`)}
+    pcLayout(); return;
+  }
+  $('#cover .cta').removeAttribute('style');
   const im=$('#cover img'); if(!im.dataset.ok){im.src=A('cover.webp');im.dataset.ok=1;$('#cover .bgblur').style.backgroundImage=`url(${A('cover.webp')})`}
 }
+function cover(){ show('cover'); coverInit(); }
+PORTRAIT.addEventListener('change',()=>{ if(curScreen==='cover') coverInit() });
 $('#cover').addEventListener('pointermove',e=>{
   if(e.pointerType==='touch'||REDUCED) return;
   const x=(e.clientX/innerWidth-.5), y=(e.clientY/innerHeight-.5);
@@ -752,7 +786,7 @@ $('#heroes').addEventListener('touchstart',e=>{sx=[e.touches[0].clientX,e.touche
 $('#heroes').addEventListener('touchend',e=>{if(!sx)return;const dx=e.changedTouches[0].clientX-sx[0],dy=e.changedTouches[0].clientY-sx[1];sx=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6)stepHero(dx<0?1:-1)},{passive:true});
 
 /* ---------- go ---------- */
-{const i=new Image();i.src=A('cover.webp')}
+{const i=new Image();i.src=A(PORTRAIT.matches?'cover_m.webp':'cover.webp')}
 route();
 
 </script>
